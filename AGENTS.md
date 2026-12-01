@@ -22,5 +22,4 @@ A release is one branch `vX.Y.Z-<slug>` and one PR, containing:
 
 - the version in `package.json`;
 - a `CHANGELOG.md` entry for the version;
-- the README palette table and the `.vsix` filename in its install command;
-- new `images/` screenshots when the colors change.
+- the README palette table and the `.vsix` filename in its install command.
