@@ -37,3 +37,13 @@ export const contrast = (a, b) => {
   const y = luminance(b);
   return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
 };
+
+/**
+ * Flatten a #RRGGBBAA color over an opaque background, the way VS Code's
+ * `makeOpaque` does: alpha rounded to 3 decimals, each channel truncated.
+ */
+export const opaque = (hex, bg) => {
+  const a = Math.round((parseInt(hex.slice(7, 9), 16) / 255) * 1000) / 1000;
+  const C = toRgb(hex.slice(0, 7));
+  return toHex(toRgb(bg).map((v, i) => Math.trunc(v - a * (v - C[i]))));
+};

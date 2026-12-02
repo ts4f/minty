@@ -29,7 +29,8 @@ export const base = {
 export function derive(p) {
   return {
     ...p,
-    chrome: mix(p.bg, "#000000", 0.18), // sidebar, activity bar, title bar, status bar, inactive tabs
+    shell: mix(p.bg, "#000000", 0.43), // modern UI shell behind the islands, title bar, status bar
+    chrome: mix(p.bg, "#000000", 0.18), // sidebar, activity bar, inactive tabs
     lineHighlight: mix(p.bg, "#FFFFFF", 0.035),
     widget: mix(p.bg, "#FFFFFF", 0.03), // hover, suggest, find widget, menus
     input: mix(p.bg, "#FFFFFF", 0.05),

@@ -3,7 +3,7 @@
 // and a few accent roles carry meaning. See `variants` in palette.mjs for the role map.
 // No bold or italic, except in Markdown.
 
-import { alpha, mix } from "./color.mjs";
+import { alpha, mix, opaque } from "./color.mjs";
 import { ansi, derive } from "./palette.mjs";
 
 const rule = (name, scope, foreground, fontStyle) => ({
@@ -22,6 +22,8 @@ export function buildTheme(variant) {
   // so it must stand out against the popup background, not just the editor.
   const listHover = mix(c.bg, "#FFFFFF", 0.1);
   const transparent = "#00000000";
+  // The faint deep tint, shared by list selection and modern UI active items.
+  const tint = alpha(c.deep, 0.22);
 
   const colors = {
     // ---------- base ----------
@@ -45,9 +47,9 @@ export function buildTheme(variant) {
     "progressBar.background": c.eucalyptus,
 
     // ---------- title bar ----------
-    "titleBar.activeBackground": c.chrome,
+    "titleBar.activeBackground": c.shell,
     "titleBar.activeForeground": c.dim,
-    "titleBar.inactiveBackground": c.chrome,
+    "titleBar.inactiveBackground": c.shell,
     "titleBar.inactiveForeground": c.lineNumber,
     "titleBar.border": c.border,
     "menubar.selectionBackground": c.lineHighlight,
@@ -82,12 +84,12 @@ export function buildTheme(variant) {
     "list.activeSelectionBackground": sel,
     "list.activeSelectionForeground": c.fgBright,
     "list.activeSelectionIconForeground": c.fgBright,
-    "list.inactiveSelectionBackground": alpha(c.deep, 0.22),
+    "list.inactiveSelectionBackground": tint,
     "list.inactiveSelectionForeground": c.fg,
     "list.hoverBackground": listHover,
     "list.hoverForeground": c.fg,
     "list.focusOutline": c.deep,
-    "list.focusBackground": alpha(c.deep, 0.22),
+    "list.focusBackground": tint,
     "list.highlightForeground": c.eucalyptus,
     "list.focusHighlightForeground": c.eucalyptus,
     "list.errorForeground": c.error,
@@ -336,10 +338,10 @@ export function buildTheme(variant) {
     "terminal.ansiBrightWhite": t.brightWhite,
 
     // ---------- status bar ----------
-    "statusBar.background": c.chrome,
+    "statusBar.background": c.shell,
     "statusBar.foreground": c.dim,
-    "statusBar.border": c.border,
-    "statusBar.noFolderBackground": c.chrome,
+    "statusBar.border": transparent,
+    "statusBar.noFolderBackground": c.shell,
     "statusBar.debuggingBackground": c.deep,
     "statusBar.debuggingForeground": c.fgBright,
     "statusBarItem.hoverBackground": c.lineHighlight,
@@ -351,6 +353,35 @@ export function buildTheme(variant) {
     "statusBarItem.warningBackground": c.warning,
     "statusBarItem.warningForeground": c.onAccent,
     "statusBarItem.prominentBackground": c.border,
+
+    // ---------- modern UI ----------
+    // workbench.experimental.modernUI (islands). The shell keeps one color when
+    // the window loses focus, like the title bar.
+    "modernUI.shellBackground": c.shell,
+    "modernUI.inactiveShellBackground": c.shell,
+    "surface.background": c.chrome,
+    "surface.border": c.border,
+    "modernActivityBar.background": c.chrome,
+    "modernActivityBar.inactiveBackground": c.chrome,
+    "modernActivityBarItem.activeForeground": c.fgBright,
+    "modernActivityBarItem.activeBackground": tint,
+    "modernActivityBarItem.hoverForeground": c.fgBright,
+    "modernActivityBarItem.hoverBackground": c.lineHighlight,
+    "modernTab.activeForeground": c.fgBright,
+    "modernTab.activeBackground": tint,
+    "modernTab.hoverForeground": c.fgBright,
+    "modernTab.hoverBackground": c.lineHighlight,
+    // Pill-style editor tabs (workbench.experimental.modernUIEditorTabStyle: "pill").
+    // Action backgrounds back the close button and must be opaque.
+    "modernEditorTab.activeBackground": tint,
+    "modernEditorTab.inactiveBackground": transparent,
+    "modernEditorTab.hoverForeground": c.fgBright,
+    "modernEditorTab.hoverBackground": c.lineHighlight,
+    "modernEditorTab.activeHoverBackground": c.lineHighlight,
+    "modernEditorTab.activeActionBackground": opaque(tint, c.bg),
+    "modernEditorTab.hoverActionBackground": c.lineHighlight,
+    "modernEditorTab.activeHoverActionBackground": c.lineHighlight,
+    "modernSash.gripForeground": c.guide,
 
     // ---------- git and diff ----------
     "gitDecoration.addedResourceForeground": c.eucalyptus,
