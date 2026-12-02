@@ -13,6 +13,7 @@ Most code stays off-white, in the spirit of the JetBrains dark themes. Color sho
 | Role | Color |
 |---|---|
 | Background | `#1E1E1E` |
+| Window frame: modern UI shell behind the islands, title bar, status bar | `#111111` shell |
 | Variables, parameters, type names (classes, interfaces, imports), object keys | `#C4C7C5` off-white |
 | Keywords, built-in types (`void`, `boolean`, `string`), Markdown headings, UI accents | `#82CBAD` eucalyptus |
 | Strings | `#8DB5A5` dusty eucalyptus |
@@ -36,7 +37,7 @@ From a packaged `.vsix`:
 
 ```sh
 npm run package
-code --install-extension minty-0.4.0.vsix
+code --install-extension minty-0.5.0.vsix
 ```
 
 Then pick **Minty** with `Preferences: Color Theme` (Ctrl+K Ctrl+T).
