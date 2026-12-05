@@ -34,24 +34,30 @@ if (!existsSync(join(tsPath, "package.json"))) {
 }
 const ts = createRequire(import.meta.url)(tsPath);
 
-// Compiler options from the nearest tsconfig.json (its "extends" is followed, "references" are not).
-// allowJs stays on so a .js file is inspected even when the tsconfig leaves JS out.
+// Compiler options and root files from the nearest tsconfig.json (its "extends" is followed,
+// "references" are not). The roots bring in declarations no import reaches, such as a global
+// .d.ts. allowJs stays on so a .js file is inspected even when the tsconfig leaves JS out.
 const configPath = ts.findConfigFile(dirname(file), ts.sys.fileExists);
 let options = { experimentalDecorators: true };
+let roots = [file];
 if (configPath) {
   const { config, error } = ts.readConfigFile(configPath, ts.sys.readFile);
   if (error) {
     console.error(ts.flattenDiagnosticMessageText(error.messageText, "\n"));
     process.exit(1);
   }
-  options = ts.parseJsonConfigFileContent(config, ts.sys, dirname(configPath)).options;
+  const parsed = ts.parseJsonConfigFileContent(config, ts.sys, dirname(configPath));
+  for (const d of parsed.errors) console.error(`${configPath}: ${ts.flattenDiagnosticMessageText(d.messageText, "\n")}`);
+  options = parsed.options;
+  roots = parsed.fileNames.map((f) => resolve(f));
+  if (!roots.includes(file)) roots.push(file);
 }
 options = { ...options, allowJs: true };
 
 // Read through ts.sys like the language service does: it drops a BOM, so span offsets line up.
 const src = ts.sys.readFile(file);
 const service = ts.createLanguageService({
-  getScriptFileNames: () => [file],
+  getScriptFileNames: () => roots,
   getScriptVersion: () => "1",
   getScriptSnapshot: (f) => (ts.sys.fileExists(f) ? ts.ScriptSnapshot.fromString(ts.sys.readFile(f)) : undefined),
   getCurrentDirectory: () => dirname(file),
