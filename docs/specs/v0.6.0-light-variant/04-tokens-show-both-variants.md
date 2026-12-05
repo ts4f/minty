@@ -6,9 +6,9 @@ Spec rules: "`npm run tokens`".
 
 **Blocked by:** 03 (Add Minty Light).
 
-**Status:** ready-for-agent
+**Status:** implemented
 
-- [ ] `npm run tokens <file>` prints role, Minty hex and Minty Light hex for each token.
-- [ ] A token whose palette key differs between the Variants is flagged. With the same `roles` in both, nothing is flagged; shown once by temporarily changing one role in one Variant, then restored.
-- [ ] Shown on a sample TS file.
-- [ ] `npm run build` and `npm run check` pass.
+- [x] `npm run tokens <file>` prints role, Minty hex and Minty Light hex for each token.
+- [x] A token whose palette key differs between the Variants is flagged. With the same `roles` in both, nothing is flagged; shown once by temporarily changing one role in one Variant, then restored.
+- [x] Shown on a sample TS file.
+- [x] `npm run build` and `npm run check` pass.
