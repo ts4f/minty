@@ -6,11 +6,11 @@ Spec rules: "Contrast" (the two new pair checks), "`type` per variant" (the buil
 
 **Blocked by:** 01 (Split the generator into per-Variant recipes, Minty unchanged).
 
-**Status:** ready-for-agent
+**Status:** implemented
 
-- [ ] `npm run check` checks `onAccent` on `eucalyptus`, `error` and `warning` at 4.5:1 for every Variant. Minty passes at 9.41 / 6.09 / 8.23.
-- [ ] `npm run check` checks `popupSelectionFg` on `popupSelection` at 4.5:1 for every Variant. Minty passes at 5.71.
-- [ ] The existing `contrastTargets` floors are unchanged.
-- [ ] `npm run build` fails when a Variant has no `contributes.themes` entry for its file with the matching `uiTheme` (`dark` → `vs-dark`, `light` → `vs`). Shown once by temporarily removing or changing the Minty entry, then restored.
-- [ ] `themes/minty-color-theme.json` is still byte-identical.
-- [ ] `npm run build` and `npm run check` pass.
+- [x] `npm run check` checks `onAccent` on `eucalyptus`, `error` and `warning` at 4.5:1 for every Variant. Minty passes at 9.41 / 6.09 / 8.23.
+- [x] `npm run check` checks `popupSelectionFg` on `popupSelection` at 4.5:1 for every Variant. Minty passes at 5.71.
+- [x] The existing `contrastTargets` floors are unchanged.
+- [x] `npm run build` fails when a Variant has no `contributes.themes` entry for its file with the matching `uiTheme` (`dark` → `vs-dark`, `light` → `vs`). Shown once by temporarily removing or changing the Minty entry, then restored.
+- [x] `themes/minty-color-theme.json` is still byte-identical.
+- [x] `npm run build` and `npm run check` pass.

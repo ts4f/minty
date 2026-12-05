@@ -122,3 +122,14 @@ export const contrastTargets = {
   comment: 3.5,
   deep: 3.0,
 };
+
+/**
+ * Contrast targets for text drawn on a color other than the editor background,
+ * checked on each variant's derived colors: [text key, background key, target].
+ */
+export const contrastPairs = [
+  ["onAccent", "eucalyptus", 4.5], // buttons, badges
+  ["onAccent", "error", 4.5], // error status bar item
+  ["onAccent", "warning", 4.5], // warning status bar item
+  ["popupSelectionFg", "popupSelection", 4.5], // selected row in menus, quick pick, code actions
+];
