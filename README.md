@@ -2,7 +2,7 @@
 
 A calm, minimal dark theme for VS Code built around eucalyptus green.
 
-Most code stays off-white, in the spirit of the JetBrains dark themes. Color shows up only where it carries meaning: pastel eucalyptus marks keywords and built-in types, a dustier green marks strings, lavender marks functions (declarations and calls), and mauve marks properties and fields. Type names stay off-white. The background is a pure charcoal grey with no blue tint.
+Most code stays off-white, in the spirit of the JetBrains dark themes. Color shows up only where it carries meaning: pastel eucalyptus marks keywords and built-in types, a dustier green marks strings, lavender marks functions (declarations and calls), and mauve marks properties, fields and object keys. Type names stay off-white. The background is a pure charcoal grey with no blue tint.
 
 ![TypeScript](images/ts.png)
 
@@ -14,11 +14,11 @@ Most code stays off-white, in the spirit of the JetBrains dark themes. Color sho
 |---|---|
 | Background | `#1E1E1E` |
 | Window frame: modern UI shell behind the islands, title bar, status bar | `#111111` shell |
-| Variables, parameters, type names (classes, interfaces, imports), object keys | `#C4C7C5` off-white |
+| Variables, parameters, type names (classes, interfaces, imports, Angular decorators such as `Component`), JSON and YAML keys | `#C4C7C5` off-white |
 | Keywords, built-in types (`void`, `boolean`, `string`), Markdown headings, UI accents | `#82CBAD` eucalyptus |
 | Strings | `#8DB5A5` dusty eucalyptus |
 | Function declarations and calls, HTML tags, CSS selectors | `#ADA4D0` lavender |
-| Properties, fields, decorators, type parameters (`T`) | `#C29BB8` mauve |
+| Properties, fields, object keys, Python decorators and the `@` of TS decorators, type parameters (`T`) | `#C29BB8` mauve |
 | Numbers, constants, booleans, Angular component tags in templates | `#D7B98E` sand |
 | Punctuation and operators | `#8F9391` grey |
 | Comments | `#7A7E7C` grey |
@@ -53,7 +53,7 @@ npm run check   # contrast check only
 
 To see changes live, open this folder in VS Code and press F5. That starts an Extension Development Host with the theme loaded. After `npm run build`, the host picks up the new colors.
 
-`preview/index.html` is a browser preview with a palette tuner, used to pick the colors.
+`preview/index.html` is the browser palette tuner used to pick the first version's colors. It predates the 0.4.0 and 0.5.0 roles and doesn't match the current theme.
 
 To add a variant, add an entry to `variants` in `src/palette.mjs` and a matching entry under `contributes.themes` in `package.json`.
 
