@@ -25,25 +25,39 @@ export const base = {
   onAccent: "#0F1A15", // text drawn on eucalyptus (buttons, badges)
 };
 
-/** Surfaces and UI greys derived from the base palette. */
-export function derive(p) {
+/**
+ * Minty's surfaces, UI greys and UI colors, derived from its base palette.
+ * Each variant has its own derive recipe; all of them return the same keys.
+ */
+export function deriveDark(p) {
+  const widget = mix(p.bg, "#FFFFFF", 0.03);
   return {
     ...p,
     shell: mix(p.bg, "#000000", 0.43), // modern UI shell behind the islands, title bar, status bar
     chrome: mix(p.bg, "#000000", 0.18), // sidebar, activity bar, inactive tabs
     lineHighlight: mix(p.bg, "#FFFFFF", 0.035),
-    widget: mix(p.bg, "#FFFFFF", 0.03), // hover, suggest, find widget, menus
+    widget, // hover, suggest, find widget, menus
     input: mix(p.bg, "#FFFFFF", 0.05),
     border: mix(p.bg, "#FFFFFF", 0.07),
     guide: mix(p.bg, "#FFFFFF", 0.09), // indent guides, rulers
     lineNumber: mix(p.bg, p.fg, 0.3),
     lineNumberActive: mix(p.bg, p.fg, 0.78),
     dim: mix(p.bg, p.fg, 0.58), // inactive tabs, status bar text, descriptions
+    // Popups (menus, quick pick, code actions) need a stronger, solid selection to stand out.
+    popupSelection: mix(widget, p.deep, 0.6),
+    popupSelectionFg: p.fgBright,
+    // List hover is also the focused-row color in the code-action (lightbulb) popup,
+    // so it must stand out against the popup background, not just the editor.
+    listHover: mix(p.bg, "#FFFFFF", 0.1),
+    widgetShadow: "#00000066",
+    scrollShadow: "#00000055", // sticky scroll and scrollbar shadows
+    buttonHover: mix(p.eucalyptus, "#FFFFFF", 0.12),
+    unnecessaryOpacity: 0.5, // opacity of unused code
   };
 }
 
-/** Terminal ANSI colors, built from the same palette. */
-export function ansi(p) {
+/** Minty's terminal ANSI colors, built from the same palette. */
+export function ansiDark(p) {
   return {
     black: mix(p.bg, "#FFFFFF", 0.12),
     red: p.error,
@@ -65,7 +79,9 @@ export function ansi(p) {
 }
 
 /**
- * Theme variants. Each one maps syntax roles to palette colors:
+ * Theme variants. Each one names its derive and ANSI recipes, its theme `type`
+ * ("dark" or "light"), and `deepAlpha`, a multiplier on every translucent `deep`
+ * overlay in the theme. Each one also maps syntax roles to palette colors:
  *   keyword    language words: const, if, return, def, import
  *   string     string literals
  *   func       function and method declarations
@@ -83,7 +99,11 @@ export const variants = [
   {
     file: "minty-color-theme.json",
     name: "Minty",
+    type: "dark",
     palette: base,
+    derive: deriveDark,
+    ansi: ansiDark,
+    deepAlpha: 1.0,
     roles: { keyword: "eucalyptus", string: "dusty", func: "lavender", call: "lavender", type: "fg", builtin: "eucalyptus", tag: "lavender", component: "sand", value: "sand", decorator: "mauve", prop: "mauve" },
   },
 ];

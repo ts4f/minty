@@ -3,8 +3,7 @@
 // and a few accent roles carry meaning. See `variants` in palette.mjs for the role map.
 // No bold or italic, except in Markdown.
 
-import { alpha, mix, opaque } from "./color.mjs";
-import { ansi, derive } from "./palette.mjs";
+import { alpha, opaque } from "./color.mjs";
 
 const rule = (name, scope, foreground, fontStyle) => ({
   name,
@@ -13,17 +12,14 @@ const rule = (name, scope, foreground, fontStyle) => ({
 });
 
 export function buildTheme(variant) {
-  const c = derive(variant.palette);
-  const t = ansi(c);
-  const sel = alpha(c.deep, 0.38);
-  // Popups (menus, quick pick, code actions) need a stronger, solid selection to stand out.
-  const popupSel = mix(c.widget, c.deep, 0.6);
-  // List hover is also the focused-row color in the code-action (lightbulb) popup,
-  // so it must stand out against the popup background, not just the editor.
-  const listHover = mix(c.bg, "#FFFFFF", 0.1);
+  const c = variant.derive(variant.palette);
+  const t = variant.ansi(c);
+  // Translucent deep overlay, scaled by the variant's deepAlpha.
+  const deep = (x) => alpha(c.deep, x * variant.deepAlpha);
+  const sel = deep(0.38);
   const transparent = "#00000000";
   // The faint deep tint, shared by list selection and modern UI active items.
-  const tint = alpha(c.deep, 0.22);
+  const tint = deep(0.22);
 
   const colors = {
     // ---------- base ----------
@@ -34,7 +30,7 @@ export function buildTheme(variant) {
     focusBorder: c.deep,
     "selection.background": sel,
     "icon.foreground": c.dim,
-    "widget.shadow": "#00000066",
+    "widget.shadow": c.widgetShadow,
     "widget.border": c.border,
     "sash.hoverBorder": c.deep,
     "textLink.foreground": c.eucalyptus,
@@ -86,7 +82,7 @@ export function buildTheme(variant) {
     "list.activeSelectionIconForeground": c.fgBright,
     "list.inactiveSelectionBackground": tint,
     "list.inactiveSelectionForeground": c.fg,
-    "list.hoverBackground": listHover,
+    "list.hoverBackground": c.listHover,
     "list.hoverForeground": c.fg,
     "list.focusOutline": c.deep,
     "list.focusBackground": tint,
@@ -95,7 +91,7 @@ export function buildTheme(variant) {
     "list.errorForeground": c.error,
     "list.warningForeground": c.warning,
     "list.invalidItemForeground": c.error,
-    "list.dropBackground": alpha(c.deep, 0.3),
+    "list.dropBackground": deep(0.3),
     "tree.indentGuidesStroke": c.guide,
     "tree.inactiveIndentGuidesStroke": c.border,
 
@@ -104,7 +100,7 @@ export function buildTheme(variant) {
     "editorGroupHeader.tabsBorder": c.border,
     "editorGroupHeader.noTabsBackground": c.chrome,
     "editorGroup.border": c.border,
-    "editorGroup.dropBackground": alpha(c.deep, 0.25),
+    "editorGroup.dropBackground": deep(0.25),
     "tab.activeBackground": c.bg,
     "tab.activeForeground": c.fgBright,
     "tab.activeBorderTop": c.eucalyptus,
@@ -132,16 +128,16 @@ export function buildTheme(variant) {
     "editorLineNumber.foreground": c.lineNumber,
     "editorLineNumber.activeForeground": c.lineNumberActive,
     "editor.selectionBackground": sel,
-    "editor.inactiveSelectionBackground": alpha(c.deep, 0.2),
-    "editor.selectionHighlightBackground": alpha(c.deep, 0.2),
+    "editor.inactiveSelectionBackground": deep(0.2),
+    "editor.selectionHighlightBackground": deep(0.2),
     "editor.wordHighlightBackground": alpha(c.fg, 0.08),
-    "editor.wordHighlightStrongBackground": alpha(c.deep, 0.25),
-    "editor.findMatchBackground": alpha(c.deep, 0.55),
+    "editor.wordHighlightStrongBackground": deep(0.25),
+    "editor.findMatchBackground": deep(0.55),
     "editor.findMatchBorder": c.eucalyptus,
-    "editor.findMatchHighlightBackground": alpha(c.deep, 0.28),
+    "editor.findMatchHighlightBackground": deep(0.28),
     "editor.findRangeHighlightBackground": alpha(c.fg, 0.04),
     "editor.rangeHighlightBackground": alpha(c.fg, 0.05),
-    "editor.hoverHighlightBackground": alpha(c.deep, 0.18),
+    "editor.hoverHighlightBackground": deep(0.18),
     "editorLink.activeForeground": c.eucalyptus,
     "editorBracketMatch.background": transparent,
     "editorBracketMatch.border": c.deep,
@@ -152,10 +148,10 @@ export function buildTheme(variant) {
     "editorCodeLens.foreground": c.comment,
     "editorInlayHint.foreground": c.comment,
     "editorInlayHint.background": alpha(c.fg, 0.05),
-    "editorUnnecessaryCode.opacity": "#00000080",
+    "editorUnnecessaryCode.opacity": alpha(transparent, c.unnecessaryOpacity), // only the alpha counts
     "editorGhostText.foreground": c.lineNumber,
     "editorStickyScroll.background": c.bg,
-    "editorStickyScroll.shadow": "#00000055",
+    "editorStickyScroll.shadow": c.scrollShadow,
     "editorStickyScrollHover.background": c.lineHighlight,
     "editorGutter.background": c.bg,
     "editorGutter.addedBackground": c.eucalyptus,
@@ -202,7 +198,7 @@ export function buildTheme(variant) {
     "minimapGutter.addedBackground": c.eucalyptus,
     "minimapGutter.modifiedBackground": c.warning,
     "minimapGutter.deletedBackground": c.error,
-    "scrollbar.shadow": "#00000055",
+    "scrollbar.shadow": c.scrollShadow,
     "scrollbarSlider.background": alpha(c.fg, 0.08),
     "scrollbarSlider.hoverBackground": alpha(c.fg, 0.14),
     "scrollbarSlider.activeBackground": alpha(c.fg, 0.2),
@@ -230,12 +226,12 @@ export function buildTheme(variant) {
     "peekViewTitleLabel.foreground": c.fgBright,
     "peekViewTitleDescription.foreground": c.dim,
     "peekViewEditor.background": c.chrome,
-    "peekViewEditor.matchHighlightBackground": alpha(c.deep, 0.45),
+    "peekViewEditor.matchHighlightBackground": deep(0.45),
     "peekViewEditorGutter.background": c.chrome,
     "peekViewResult.background": c.chrome,
     "peekViewResult.selectionBackground": sel,
     "peekViewResult.selectionForeground": c.fgBright,
-    "peekViewResult.matchHighlightBackground": alpha(c.deep, 0.45),
+    "peekViewResult.matchHighlightBackground": deep(0.45),
     "peekViewResult.fileForeground": c.fg,
     "peekViewResult.lineForeground": c.dim,
 
@@ -244,7 +240,7 @@ export function buildTheme(variant) {
     "input.foreground": c.fg,
     "input.border": c.border,
     "input.placeholderForeground": c.lineNumber,
-    "inputOption.activeBackground": alpha(c.deep, 0.4),
+    "inputOption.activeBackground": deep(0.4),
     "inputOption.activeBorder": c.deep,
     "inputOption.activeForeground": c.fgBright,
     "inputValidation.errorBackground": c.widget,
@@ -262,14 +258,14 @@ export function buildTheme(variant) {
     "checkbox.foreground": c.eucalyptus,
     "button.background": c.eucalyptus,
     "button.foreground": c.onAccent,
-    "button.hoverBackground": mix(c.eucalyptus, "#FFFFFF", 0.12),
+    "button.hoverBackground": c.buttonHover,
     "button.separator": alpha(c.onAccent, 0.4),
     "button.secondaryBackground": c.input,
     "button.secondaryForeground": c.fg,
     "button.secondaryHoverBackground": c.border,
     "extensionButton.prominentBackground": c.eucalyptus,
     "extensionButton.prominentForeground": c.onAccent,
-    "extensionButton.prominentHoverBackground": mix(c.eucalyptus, "#FFFFFF", 0.12),
+    "extensionButton.prominentHoverBackground": c.buttonHover,
     "badge.background": c.eucalyptus,
     "badge.foreground": c.onAccent,
     "keybindingLabel.background": c.input,
@@ -282,15 +278,15 @@ export function buildTheme(variant) {
     // ---------- quick input, menus, notifications ----------
     "quickInput.background": c.widget,
     "quickInput.foreground": c.fg,
-    "quickInputList.focusBackground": popupSel,
-    "quickInputList.focusForeground": c.fgBright,
+    "quickInputList.focusBackground": c.popupSelection,
+    "quickInputList.focusForeground": c.popupSelectionFg,
     "quickInputTitle.background": c.chrome,
     "pickerGroup.foreground": c.eucalyptus,
     "pickerGroup.border": c.border,
     "menu.background": c.widget,
     "menu.foreground": c.fg,
-    "menu.selectionBackground": popupSel,
-    "menu.selectionForeground": c.fgBright,
+    "menu.selectionBackground": c.popupSelection,
+    "menu.selectionForeground": c.popupSelectionFg,
     "menu.separatorBackground": c.border,
     "menu.border": c.border,
     "notifications.background": c.widget,
@@ -315,8 +311,8 @@ export function buildTheme(variant) {
     "terminal.border": c.border,
     "terminal.selectionBackground": sel,
     "terminalCursor.foreground": c.eucalyptus,
-    "terminal.findMatchBackground": alpha(c.deep, 0.55),
-    "terminal.findMatchHighlightBackground": alpha(c.deep, 0.28),
+    "terminal.findMatchBackground": deep(0.55),
+    "terminal.findMatchHighlightBackground": deep(0.28),
     "terminalCommandDecoration.defaultBackground": c.lineNumber,
     "terminalCommandDecoration.successBackground": c.eucalyptus,
     "terminalCommandDecoration.errorBackground": c.error,
@@ -679,7 +675,7 @@ export function buildTheme(variant) {
   return {
     $schema: "vscode://schemas/color-theme",
     name: variant.name,
-    type: "dark",
+    type: variant.type,
     semanticHighlighting: true,
     colors,
     tokenColors,
