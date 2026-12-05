@@ -173,8 +173,8 @@ const roles = { keyword: "eucalyptus", string: "dusty", func: "lavender", call: 
 
 /**
  * Theme Variants. Each one names its `slug` (used in swatch file names), its derive
- * and ANSI recipes, its theme `type` ("dark" or "light"), the `uiTheme` its
- * package.json contributes.themes entry must have ("vs-dark" or "vs"), and
+ * and ANSI recipes, its theme `type` ("dark" or "light"; the build checks that
+ * its package.json contributes.themes entry has the matching uiTheme), and
  * `deepAlpha`, a multiplier on every translucent `deep` overlay in the theme.
  */
 export const variants = [
@@ -183,7 +183,6 @@ export const variants = [
     file: "minty-color-theme.json",
     name: "Minty",
     type: "dark",
-    uiTheme: "vs-dark",
     palette: base,
     derive: deriveDark,
     ansi: ansiDark,
@@ -195,7 +194,6 @@ export const variants = [
     file: "minty-light-color-theme.json",
     name: "Minty Light",
     type: "light",
-    uiTheme: "vs",
     palette: baseLight,
     derive: deriveLight,
     ansi: ansiLight,

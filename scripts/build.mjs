@@ -15,12 +15,13 @@ mkdirSync(outDir, { recursive: true });
 
 // A Variant shows up in VS Code's theme picker, and is treated as light or dark,
 // only through its package.json contributes.themes entry and that entry's uiTheme.
+const uiThemes = { dark: "vs-dark", light: "vs" };
 const themeEntries = JSON.parse(readFileSync(join(root, "package.json"), "utf8")).contributes?.themes ?? [];
 
 let failed = false;
 for (const variant of variants) {
   const path = `./themes/${variant.file}`;
-  const { uiTheme } = variant;
+  const uiTheme = uiThemes[variant.type];
   if (!themeEntries.some((e) => e.path === path && e.uiTheme === uiTheme)) {
     console.error(`package.json has no contributes.themes entry with path "${path}" and uiTheme "${uiTheme}" (${variant.name} is ${variant.type}).`);
     failed = true;
