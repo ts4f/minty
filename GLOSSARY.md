@@ -33,3 +33,8 @@ _Avoid_: new UI
 
 **Shell**: the window background around the islands in modern UI. The title bar and status bar share its color, the palette's `shell`, in both modern and classic UI.
 _Avoid_: frame, window background
+
+## Themes
+
+**Variant**: one color theme the Minty extension ships, picked by name in VS Code's theme picker. **Minty** is the dark variant; **Minty Light** is the light one.
+_Avoid_: flavor, edition
