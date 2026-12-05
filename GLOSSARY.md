@@ -20,3 +20,13 @@ _Avoid_: primitive (because `void` and `any` aren't primitives)
 
 **Component tag**: an element name in a template that refers to a component (`app-pony`).
 _Avoid_: custom element
+
+## UI surfaces
+
+**Modern UI**: VS Code's islands layout (`workbench.experimental.modernUI`). The layout without it is **classic UI**.
+_Avoid_: new UI
+
+**Island**: a separately framed surface in modern UI: the sidebar, activity bar, editor and panel. Minty colors them `chrome` and `bg`.
+
+**Shell**: the window background around the islands in modern UI. The title bar and status bar share its color, the palette's `shell`, in both modern and classic UI.
+_Avoid_: frame, window background

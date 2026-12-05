@@ -10,7 +10,9 @@ A change to colors or theme behavior starts from a spec in `docs/specs/vX.Y.Z-<s
 
 ## Names
 
-Read `GLOSSARY.md` before naming token kinds in code, specs, commits or the README, and use its terms. A term it lacks goes in your plan or PR.
+Read `GLOSSARY.md` before naming token kinds or UI surfaces in code, specs, commits or the README, and use its terms. A term it lacks goes in your plan or PR.
+
+Modern UI, islands or shell colors: read `docs/vscode-modern-ui.md` first.
 
 ## Checks
 
