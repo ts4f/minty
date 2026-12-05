@@ -444,8 +444,10 @@ export function buildTheme(variant) {
     ], c.fg),
 
     // ----- properties and fields: member access after a dot, class/interface field declarations -----
-    // Object-literal keys (meta.object-literal.key) stay plain. Method calls after a dot are
-    // entity.name.function / meta.function-call.generic, so they keep the call color.
+    // Object-literal keys (meta.object-literal.key) are plain in TextMate only. Once semantic
+    // highlighting loads they turn mauve, because TypeScript reports them as property.declaration
+    // (see the note in docs/specs/v0.3.0-function-and-property-colors.md). Method calls after a dot
+    // are entity.name.function / meta.function-call.generic, so they keep the call color.
     rule("Properties and fields", [
       "variable.other.property",
       "variable.other.object.property",
