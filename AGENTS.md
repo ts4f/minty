@@ -18,6 +18,8 @@ Modern UI, islands or shell colors: read `docs/vscode-modern-ui.md` first.
 
 Run `npm run build` and `npm run check` before a PR; both must pass. `themes/*.json` is generated from `src/` by `npm run build` and committed: change `src/palette.mjs` or `src/theme.mjs`, rebuild, and commit the regenerated JSON with them.
 
+Which color a TS token gets: `npm run tokens <file>`.
+
 ## Releases
 
 A release is one branch `vX.Y.Z-<slug>` and one PR, containing:

@@ -49,6 +49,7 @@ All colors live in [`src/palette.mjs`](src/palette.mjs). The theme JSON in `them
 ```sh
 npm run build   # checks contrast, then writes themes/minty-color-theme.json
 npm run check   # contrast check only
+npm run tokens <file>   # each TS semantic token and the Minty color it gets (uses VS Code's TypeScript; MINTY_TS overrides)
 ```
 
 To see changes live, open this folder in VS Code and press F5. That starts an Extension Development Host with the theme loaded. After `npm run build`, the host picks up the new colors.
