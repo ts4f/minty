@@ -38,7 +38,7 @@ From a packaged `.vsix`:
 
 ```sh
 npm run package
-code --install-extension minty-0.5.0.vsix
+code --install-extension minty-0.6.0.vsix
 ```
 
 Then pick **Minty** or **Minty Light** with `Preferences: Color Theme` (Ctrl+K Ctrl+T).

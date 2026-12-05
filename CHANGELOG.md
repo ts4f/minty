@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.6.0
+
+- New Variant: **Minty Light**, on warm paper (`#F4F1E8`). Pick **Minty** or **Minty Light** with `Preferences: Color Theme`. Each role keeps its hue from Minty, darkened to 4.5:1 or more on the paper; comments sit at 3.6:1.
+- Minty Light's integrated terminal swaps black and white, so "white" text is dark and readable, and its bright ANSI colors are darker than the normal ones.
+- Minty (dark) is unchanged: `themes/minty-color-theme.json` is byte-identical to 0.5.0.
+- The README palette table has a column per Variant, with a color swatch next to each hex, and new full-window screenshots of both Variants in modern UI.
+- For maintainers: each Variant owns its derive and ANSI recipes (`deriveDark` / `deriveLight`, `ansiDark` / `ansiLight`), and the colors that were literals in `theme.mjs` are now derive keys.
+- For maintainers: `npm run check` also checks `onAccent` on the accents, the popup selection text, and that the README swatches are up to date; `npm run build` fails if a Variant has no `package.json` theme entry with a matching `uiTheme`.
+- For maintainers: `npm run build` writes the README swatches to `images/swatches/`, and `npm run tokens` shows both Variants side by side.
+
 ## 0.5.0
 
 - Modern UI (`workbench.experimental.modernUI`): a darker shell (`#111111`) behind the islands, so they stand apart from the window frame.

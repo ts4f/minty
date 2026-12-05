@@ -2,7 +2,7 @@
   "name": "minty",
   "displayName": "Minty",
   "description": "A calm, minimal theme for VS Code built around eucalyptus green, in two variants: Minty (dark) and Minty Light.",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "publisher": "your-publisher-id",
   "license": "MIT",
   "engines": {
