@@ -6,11 +6,11 @@ Spec rules: "Swatches".
 
 **Blocked by:** 01 (Split the generator into per-Variant recipes, Minty unchanged).
 
-**Status:** ready-for-agent
+**Status:** implemented
 
-- [ ] `npm run build` writes `images/swatches/<variant>-<palette key>.svg` for each Variant, with `<variant>` being `minty` or `minty-light` (for example `images/swatches/minty-eucalyptus.svg`).
-- [ ] Every color the README palette table shows gets a swatch, `bg` and `shell` included.
-- [ ] The swatches are committed.
-- [ ] `npm run check` fails when a swatch file is missing or differs from what the build would write. Shown once by deleting and by editing one swatch, then restored.
-- [ ] If 03 has landed, Minty Light swatches are written too; if not, 03 adds them.
-- [ ] `npm run build` and `npm run check` pass.
+- [x] `npm run build` writes `images/swatches/<variant>-<palette key>.svg` for each Variant, with `<variant>` being `minty` or `minty-light` (for example `images/swatches/minty-eucalyptus.svg`).
+- [x] Every color the README palette table shows gets a swatch, `bg` and `shell` included.
+- [x] The swatches are committed.
+- [x] `npm run check` fails when a swatch file is missing or differs from what the build would write. Shown once by deleting and by editing one swatch, then restored.
+- [x] If 03 has landed, Minty Light swatches are written too; if not, 03 adds them. (03 had not landed: only Minty swatches are written; the build writes Minty Light swatches once its Variant exists.)
+- [x] `npm run build` and `npm run check` pass.

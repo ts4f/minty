@@ -1,10 +1,12 @@
 // Checks every syntax color against the editor background, and text drawn on
 // accents and popup selections against its own background.
 // Usage: npm run check   (also runs as part of npm run build)
+// npm run check also fails when a README swatch is missing or stale.
 
 import { fileURLToPath } from "node:url";
 import { contrast } from "../src/color.mjs";
 import { contrastPairs, contrastTargets, variants } from "../src/palette.mjs";
+import { checkSwatches } from "../src/swatches.mjs";
 
 export function checkContrast(variant) {
   const p = variant.palette;
@@ -28,5 +30,6 @@ export function checkContrast(variant) {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const results = variants.map(checkContrast);
+  if (!checkSwatches(variants)) results.push(false);
   if (results.includes(false)) process.exit(1);
 }
