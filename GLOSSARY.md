@@ -14,6 +14,9 @@ _Avoid_: primitive (because `void` and `any` aren't primitives)
 
 **Field**: a property declared on a class (`private readonly raceService = ...`).
 
+**Object key**: a key in an object literal (`imports:` in `@Component({...})`, `{ id: 1 }`). TypeScript reports it with the same token as a field declaration.
+_Avoid_: property (in prose, keep that for member access and fields)
+
 **Signal field**: a field whose value is an Angular signal (`signal(...)`, `input(...)`, `computed(...)`).
 
 **HTML tag**: an element name defined by HTML (`div`, `button`).
