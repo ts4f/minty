@@ -27,3 +27,17 @@ A release is one branch `vX.Y.Z-<slug>` and one PR, containing:
 - the version in `package.json`;
 - a `CHANGELOG.md` entry for the version;
 - the README palette table and the `.vsix` filename in its install command.
+
+## Agent skills
+
+### Issue tracker
+
+Specs and tickets are markdown files in `docs/specs/`, closed through PRs. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Default names, used as ticket `Status:` values. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context. See `docs/agents/domain.md`.
