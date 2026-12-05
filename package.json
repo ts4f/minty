@@ -28,6 +28,11 @@
         "label": "Minty",
         "uiTheme": "vs-dark",
         "path": "./themes/minty-color-theme.json"
+      },
+      {
+        "label": "Minty Light",
+        "uiTheme": "vs",
+        "path": "./themes/minty-light-color-theme.json"
       }
     ]
   },
