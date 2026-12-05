@@ -1,9 +1,10 @@
-// Checks every syntax color against the editor background.
+// Checks every syntax color against the editor background, and text drawn on
+// accents and popup selections against its own background.
 // Usage: npm run check   (also runs as part of npm run build)
 
 import { fileURLToPath } from "node:url";
 import { contrast } from "../src/color.mjs";
-import { contrastTargets, variants } from "../src/palette.mjs";
+import { contrastPairs, contrastTargets, variants } from "../src/palette.mjs";
 
 export function checkContrast(variant) {
   const p = variant.palette;
@@ -14,6 +15,13 @@ export function checkContrast(variant) {
     const pass = ratio >= target;
     if (!pass) ok = false;
     console.log(`  ${pass ? "ok  " : "LOW "} ${key.padEnd(11)} ${p[key]}  ${ratio.toFixed(2)}  (target ${target})`);
+  }
+  const c = variant.derive(p);
+  for (const [fg, bg, target] of contrastPairs) {
+    const ratio = contrast(c[fg], c[bg]);
+    const pass = ratio >= target;
+    if (!pass) ok = false;
+    console.log(`  ${pass ? "ok  " : "LOW "} ${fg} on ${bg}  ${c[fg]} on ${c[bg]}  ${ratio.toFixed(2)}  (target ${target})`);
   }
   return ok;
 }
