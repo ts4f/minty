@@ -4,9 +4,9 @@ A calm, minimal theme for VS Code built around eucalyptus green, in two variants
 
 Most code stays in the plain text color (off-white in Minty, dark ink in Minty Light), in the spirit of the JetBrains themes. Color shows up only where it carries meaning: pastel eucalyptus marks keywords and built-in types, a dustier green marks strings, lavender marks functions (declarations and calls), and mauve marks properties, fields and object keys. Type names stay in the plain text color. The background is charcoal `#1E1E1E` in Minty, a pure grey with no blue tint, and warm paper `#F4F1E8` in Minty Light.
 
-![TypeScript](images/ts.png)
+![Minty](images/minty.png)
 
-![Python](images/py.png)
+![Minty Light](images/minty-light.png)
 
 ## Palette
 
