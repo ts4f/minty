@@ -27,7 +27,7 @@ export const base = {
 
 /**
  * Minty's surfaces, UI greys and UI colors, derived from its base palette.
- * Each variant has its own derive recipe; all of them return the same keys.
+ * Each Variant has its own derive recipe; all of them return the same keys.
  */
 export function deriveDark(p) {
   const widget = mix(p.bg, "#FFFFFF", 0.03);
@@ -128,8 +128,12 @@ export function deriveLight(p) {
   };
 }
 
+/** How far Minty Light's bright ANSI colors mix toward black. */
+const brightShift = 0.22;
+
 /** Minty Light's terminal ANSI colors: black and white swap roles, brights mix toward black. */
 export function ansiLight(p) {
+  const bright = (color) => mix(color, "#000000", brightShift);
   return {
     black: mix(p.bg, p.fg, 0.15), // pale, used as a background by TUIs
     red: p.error,
@@ -140,20 +144,18 @@ export function ansiLight(p) {
     cyan: p.dusty,
     white: p.fg, // dark, so "white" CLI text stays readable
     brightBlack: p.comment,
-    brightRed: mix(p.error, "#000000", 0.22),
-    brightGreen: mix(p.eucalyptus, "#000000", 0.22),
-    brightYellow: mix(p.sand, "#000000", 0.22),
-    brightBlue: mix(p.lavender, "#000000", 0.22),
-    brightMagenta: mix(p.mauve, "#000000", 0.22),
-    brightCyan: mix(p.dusty, "#000000", 0.22),
+    brightRed: bright(p.error),
+    brightGreen: bright(p.eucalyptus),
+    brightYellow: bright(p.sand),
+    brightBlue: bright(p.lavender),
+    brightMagenta: bright(p.mauve),
+    brightCyan: bright(p.dusty),
     brightWhite: p.fgBright,
   };
 }
 
 /**
- * Theme variants. Each one names its derive and ANSI recipes, its theme `type`
- * ("dark" or "light"), and `deepAlpha`, a multiplier on every translucent `deep`
- * overlay in the theme. Each one also maps syntax roles to palette colors:
+ * Syntax roles, shared by every Variant, mapped to palette colors:
  *   keyword    language words: const, if, return, def, import
  *   string     string literals
  *   func       function and method declarations
@@ -167,28 +169,43 @@ export function ansiLight(p) {
  *   prop       property access after a dot, class and interface fields
  * Identifiers always use fg; punctuation uses punct; comments use comment.
  */
+const roles = { keyword: "eucalyptus", string: "dusty", func: "lavender", call: "lavender", type: "fg", builtin: "eucalyptus", tag: "lavender", component: "sand", value: "sand", decorator: "mauve", prop: "mauve" };
+
+/**
+ * Theme Variants. Each one names its `slug` (used in swatch file names), its derive
+ * and ANSI recipes, its theme `type` ("dark" or "light"), the `uiTheme` its
+ * package.json contributes.themes entry must have ("vs-dark" or "vs"), and
+ * `deepAlpha`, a multiplier on every translucent `deep` overlay in the theme.
+ */
 export const variants = [
   {
+    slug: "minty",
     file: "minty-color-theme.json",
     name: "Minty",
     type: "dark",
+    uiTheme: "vs-dark",
     palette: base,
     derive: deriveDark,
     ansi: ansiDark,
     deepAlpha: 1.0,
-    roles: { keyword: "eucalyptus", string: "dusty", func: "lavender", call: "lavender", type: "fg", builtin: "eucalyptus", tag: "lavender", component: "sand", value: "sand", decorator: "mauve", prop: "mauve" },
+    roles,
   },
   {
+    slug: "minty-light",
     file: "minty-light-color-theme.json",
     name: "Minty Light",
     type: "light",
+    uiTheme: "vs",
     palette: baseLight,
     derive: deriveLight,
     ansi: ansiLight,
     deepAlpha: 0.5,
-    roles: { keyword: "eucalyptus", string: "dusty", func: "lavender", call: "lavender", type: "fg", builtin: "eucalyptus", tag: "lavender", component: "sand", value: "sand", decorator: "mauve", prop: "mauve" },
+    roles,
   },
 ];
+
+/** A Variant's derived colors: its palette run through its derive recipe. */
+export const colors = (variant) => variant.derive(variant.palette);
 
 /** Contrast targets against the editor background (WCAG ratio). */
 export const contrastTargets = {
@@ -207,7 +224,7 @@ export const contrastTargets = {
 
 /**
  * Contrast targets for text drawn on a color other than the editor background,
- * checked on each variant's derived colors: [text key, background key, target].
+ * checked on each Variant's derived colors: [text key, background key, target].
  */
 export const contrastPairs = [
   ["onAccent", "eucalyptus", 4.5], // buttons, badges

@@ -1,29 +1,25 @@
-// README swatches: one small SVG color square per variant and palette color.
+// README swatches: one small SVG color square per Variant and palette color.
 // Written by `npm run build` to images/swatches/, checked by `npm run check`.
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
-
-const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+import { colors } from "./palette.mjs";
+import { root } from "./root.mjs";
 
 /** The palette keys the README palette table shows, in table order. */
 export const swatchKeys = ["bg", "shell", "fg", "eucalyptus", "dusty", "lavender", "mauve", "sand", "punct", "comment", "deep", "error", "warning"];
-
-/** Variant slug used in swatch file names: "minty", "minty-light". */
-const slug = (variant) => variant.file.replace(/-color-theme\.json$/, "");
 
 const svg = (hex) =>
   `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14">` +
   `<rect width="14" height="14" rx="2" fill="${hex}" stroke="#808080" stroke-opacity="0.5"/></svg>\n`;
 
-/** Every swatch for the given variants, as { path, content }, path relative to the repo root. */
+/** Every swatch for the given Variants, as { path, content }, path relative to the repo root. */
 export function swatches(variants) {
   return variants.flatMap((variant) => {
-    const colors = variant.derive(variant.palette);
+    const c = colors(variant);
     return swatchKeys.map((key) => ({
-      path: `images/swatches/${slug(variant)}-${key}.svg`,
-      content: svg(colors[key]),
+      path: `images/swatches/${variant.slug}-${key}.svg`,
+      content: svg(c[key]),
     }));
   });
 }

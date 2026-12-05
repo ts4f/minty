@@ -1,9 +1,10 @@
-// Builds a VS Code color theme object from a palette and a variant's role map.
+// Builds a VS Code color theme object from a palette and a Variant's role map.
 // Structure (inspired by Skol): identifiers are plain, punctuation recedes to grey,
 // and a few accent roles carry meaning. See `variants` in palette.mjs for the role map.
 // No bold or italic, except in Markdown.
 
 import { alpha, opaque } from "./color.mjs";
+import { colors as derivedColors } from "./palette.mjs";
 
 const rule = (name, scope, foreground, fontStyle) => ({
   name,
@@ -12,14 +13,14 @@ const rule = (name, scope, foreground, fontStyle) => ({
 });
 
 export function buildTheme(variant) {
-  const c = variant.derive(variant.palette);
+  const c = derivedColors(variant);
   const t = variant.ansi(c);
-  // Translucent deep overlay, scaled by the variant's deepAlpha.
-  const deep = (x) => alpha(c.deep, x * variant.deepAlpha);
-  const sel = deep(0.38);
+  // Translucent deep overlay, scaled by the Variant's deepAlpha.
+  const deepOverlay = (x) => alpha(c.deep, x * variant.deepAlpha);
+  const sel = deepOverlay(0.38);
   const transparent = "#00000000";
   // The faint deep tint, shared by list selection and modern UI active items.
-  const tint = deep(0.22);
+  const tint = deepOverlay(0.22);
 
   const colors = {
     // ---------- base ----------
@@ -91,7 +92,7 @@ export function buildTheme(variant) {
     "list.errorForeground": c.error,
     "list.warningForeground": c.warning,
     "list.invalidItemForeground": c.error,
-    "list.dropBackground": deep(0.3),
+    "list.dropBackground": deepOverlay(0.3),
     "tree.indentGuidesStroke": c.guide,
     "tree.inactiveIndentGuidesStroke": c.border,
 
@@ -100,7 +101,7 @@ export function buildTheme(variant) {
     "editorGroupHeader.tabsBorder": c.border,
     "editorGroupHeader.noTabsBackground": c.chrome,
     "editorGroup.border": c.border,
-    "editorGroup.dropBackground": deep(0.25),
+    "editorGroup.dropBackground": deepOverlay(0.25),
     "tab.activeBackground": c.bg,
     "tab.activeForeground": c.fgBright,
     "tab.activeBorderTop": c.eucalyptus,
@@ -128,16 +129,16 @@ export function buildTheme(variant) {
     "editorLineNumber.foreground": c.lineNumber,
     "editorLineNumber.activeForeground": c.lineNumberActive,
     "editor.selectionBackground": sel,
-    "editor.inactiveSelectionBackground": deep(0.2),
-    "editor.selectionHighlightBackground": deep(0.2),
+    "editor.inactiveSelectionBackground": deepOverlay(0.2),
+    "editor.selectionHighlightBackground": deepOverlay(0.2),
     "editor.wordHighlightBackground": alpha(c.fg, 0.08),
-    "editor.wordHighlightStrongBackground": deep(0.25),
-    "editor.findMatchBackground": deep(0.55),
+    "editor.wordHighlightStrongBackground": deepOverlay(0.25),
+    "editor.findMatchBackground": deepOverlay(0.55),
     "editor.findMatchBorder": c.eucalyptus,
-    "editor.findMatchHighlightBackground": deep(0.28),
+    "editor.findMatchHighlightBackground": deepOverlay(0.28),
     "editor.findRangeHighlightBackground": alpha(c.fg, 0.04),
     "editor.rangeHighlightBackground": alpha(c.fg, 0.05),
-    "editor.hoverHighlightBackground": deep(0.18),
+    "editor.hoverHighlightBackground": deepOverlay(0.18),
     "editorLink.activeForeground": c.eucalyptus,
     "editorBracketMatch.background": transparent,
     "editorBracketMatch.border": c.deep,
@@ -148,7 +149,7 @@ export function buildTheme(variant) {
     "editorCodeLens.foreground": c.comment,
     "editorInlayHint.foreground": c.comment,
     "editorInlayHint.background": alpha(c.fg, 0.05),
-    "editorUnnecessaryCode.opacity": alpha(transparent, c.unnecessaryOpacity), // only the alpha counts
+    "editorUnnecessaryCode.opacity": alpha("#000000", c.unnecessaryOpacity), // only the alpha counts
     "editorGhostText.foreground": c.lineNumber,
     "editorStickyScroll.background": c.bg,
     "editorStickyScroll.shadow": c.scrollShadow,
@@ -226,12 +227,12 @@ export function buildTheme(variant) {
     "peekViewTitleLabel.foreground": c.fgBright,
     "peekViewTitleDescription.foreground": c.dim,
     "peekViewEditor.background": c.chrome,
-    "peekViewEditor.matchHighlightBackground": deep(0.45),
+    "peekViewEditor.matchHighlightBackground": deepOverlay(0.45),
     "peekViewEditorGutter.background": c.chrome,
     "peekViewResult.background": c.chrome,
     "peekViewResult.selectionBackground": sel,
     "peekViewResult.selectionForeground": c.fgBright,
-    "peekViewResult.matchHighlightBackground": deep(0.45),
+    "peekViewResult.matchHighlightBackground": deepOverlay(0.45),
     "peekViewResult.fileForeground": c.fg,
     "peekViewResult.lineForeground": c.dim,
 
@@ -240,7 +241,7 @@ export function buildTheme(variant) {
     "input.foreground": c.fg,
     "input.border": c.border,
     "input.placeholderForeground": c.lineNumber,
-    "inputOption.activeBackground": deep(0.4),
+    "inputOption.activeBackground": deepOverlay(0.4),
     "inputOption.activeBorder": c.deep,
     "inputOption.activeForeground": c.fgBright,
     "inputValidation.errorBackground": c.widget,
@@ -311,8 +312,8 @@ export function buildTheme(variant) {
     "terminal.border": c.border,
     "terminal.selectionBackground": sel,
     "terminalCursor.foreground": c.eucalyptus,
-    "terminal.findMatchBackground": deep(0.55),
-    "terminal.findMatchHighlightBackground": deep(0.28),
+    "terminal.findMatchBackground": deepOverlay(0.55),
+    "terminal.findMatchHighlightBackground": deepOverlay(0.28),
     "terminalCommandDecoration.defaultBackground": c.lineNumber,
     "terminalCommandDecoration.successBackground": c.eucalyptus,
     "terminalCommandDecoration.errorBackground": c.error,

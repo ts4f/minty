@@ -5,25 +5,26 @@
 
 import { fileURLToPath } from "node:url";
 import { contrast } from "../src/color.mjs";
-import { contrastPairs, contrastTargets, variants } from "../src/palette.mjs";
+import { colors, contrastPairs, contrastTargets, variants } from "../src/palette.mjs";
 import { checkSwatches } from "../src/swatches.mjs";
 
 export function checkContrast(variant) {
   const p = variant.palette;
   let ok = true;
+  // Logs one contrast check and records a failure; label describes the pair.
+  const check = (fg, bg, target, label) => {
+    const ratio = contrast(fg, bg);
+    const pass = ratio >= target;
+    if (!pass) ok = false;
+    console.log(`  ${pass ? "ok  " : "LOW "} ${label}  ${ratio.toFixed(2)}  (target ${target})`);
+  };
   console.log(`\n${variant.name}  (background ${p.bg})`);
   for (const [key, target] of Object.entries(contrastTargets)) {
-    const ratio = contrast(p[key], p.bg);
-    const pass = ratio >= target;
-    if (!pass) ok = false;
-    console.log(`  ${pass ? "ok  " : "LOW "} ${key.padEnd(11)} ${p[key]}  ${ratio.toFixed(2)}  (target ${target})`);
+    check(p[key], p.bg, target, `${key.padEnd(11)} ${p[key]}`);
   }
-  const c = variant.derive(p);
+  const c = colors(variant);
   for (const [fg, bg, target] of contrastPairs) {
-    const ratio = contrast(c[fg], c[bg]);
-    const pass = ratio >= target;
-    if (!pass) ok = false;
-    console.log(`  ${pass ? "ok  " : "LOW "} ${fg} on ${bg}  ${c[fg]} on ${c[bg]}  ${ratio.toFixed(2)}  (target ${target})`);
+    check(c[fg], c[bg], target, `${fg} on ${bg}  ${c[fg]} on ${c[bg]}`);
   }
   return ok;
 }

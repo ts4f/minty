@@ -9,10 +9,9 @@
 import { existsSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { variants } from "../src/palette.mjs";
+import { root } from "../src/root.mjs";
 
-const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 // npm runs scripts from the package root; INIT_CWD is where the command was typed.
 const cwd = process.env.INIT_CWD ?? process.cwd();
 const tsPath = resolve(cwd, process.env.MINTY_TS || "/usr/share/code/resources/app/extensions/node_modules/typescript");
@@ -135,6 +134,6 @@ for (let i = 0; i < spans.length; i += 3) {
 
 console.log(`TypeScript ${ts.version} (${tsPath}), tsconfig: ${configPath ?? "none"}`);
 console.log(`Columns: line, text, token, selector, palette key, then the hex in ${variants.map((v) => `${v.name} (themes/${v.file})`).join(", ")}`);
-const header = ["", "", "", "selector", "key", ...variants.map((v) => v.name)];
+const header = ["", "", "", "selector", "palette key", ...variants.map((v) => v.name)];
 const widths = [header, ...rows].reduce((w, row) => row.map((cell, i) => Math.max(w[i] ?? 0, cell.length)), []);
 for (const row of [header, ...rows]) console.log(row.map((cell, i) => cell.padEnd(widths[i] ?? 0)).join("  ").trimEnd());

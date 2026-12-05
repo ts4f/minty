@@ -1,28 +1,26 @@
 // Generates themes/*.json from src/palette.mjs. Checks contrast first, and that
-// each variant has a package.json theme entry whose uiTheme matches its type.
+// each Variant has a package.json theme entry with its uiTheme.
 // Usage: npm run build
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join } from "node:path";
 import { variants } from "../src/palette.mjs";
 import { buildTheme } from "../src/theme.mjs";
 import { checkContrast } from "./check-contrast.mjs";
 import { writeSwatches } from "../src/swatches.mjs";
+import { root } from "../src/root.mjs";
 
-const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const outDir = join(root, "themes");
 mkdirSync(outDir, { recursive: true });
 
-// A variant shows up in VS Code's theme picker, and is treated as light or dark,
+// A Variant shows up in VS Code's theme picker, and is treated as light or dark,
 // only through its package.json contributes.themes entry and that entry's uiTheme.
-const uiThemes = { dark: "vs-dark", light: "vs" };
 const themeEntries = JSON.parse(readFileSync(join(root, "package.json"), "utf8")).contributes?.themes ?? [];
 
 let failed = false;
 for (const variant of variants) {
   const path = `./themes/${variant.file}`;
-  const uiTheme = uiThemes[variant.type];
+  const { uiTheme } = variant;
   if (!themeEntries.some((e) => e.path === path && e.uiTheme === uiTheme)) {
     console.error(`package.json has no contributes.themes entry with path "${path}" and uiTheme "${uiTheme}" (${variant.name} is ${variant.type}).`);
     failed = true;
