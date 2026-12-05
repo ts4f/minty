@@ -1,4 +1,5 @@
-// Prints each TypeScript semantic token in a file and the Minty color it gets.
+// Prints each TypeScript semantic token in a file and the color it gets in each Variant,
+// side by side. A token whose palette key differs between the Variants is flagged.
 // Usage: npm run tokens <file>
 //
 // Uses VS Code's bundled TypeScript so the tokens match the editor. Set MINTY_TS to a
@@ -8,10 +9,9 @@
 import { existsSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { variants } from "../src/palette.mjs";
+import { root } from "../src/root.mjs";
 
-const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 // npm runs scripts from the package root; INIT_CWD is where the command was typed.
 const cwd = process.env.INIT_CWD ?? process.cwd();
 const tsPath = resolve(cwd, process.env.MINTY_TS || "/usr/share/code/resources/app/extensions/node_modules/typescript");
@@ -80,14 +80,17 @@ const modifiers = ["declaration", "static", "async", "readonly", "defaultLibrary
 // highest score wins and a tie goes to the later rule (colorThemeData.ts getTokenStyle).
 // None of TypeScript's token types has a super type, so the type hierarchy is just the type.
 // Minty has no ":language" selectors, so those are not handled.
-const variant = variants[0];
-const theme = JSON.parse(readFileSync(join(root, "themes", variant.file), "utf8"));
-const rules = Object.entries(theme.semanticTokenColors).map(([selector, style]) => {
-  const [type, ...mods] = selector.split(".");
-  return { selector, type, mods, foreground: typeof style === "string" ? style : style.foreground };
+// Each Variant's semanticTokenColors, read from its generated theme (run npm run build first).
+const themes = variants.map((variant) => {
+  const theme = JSON.parse(readFileSync(join(root, "themes", variant.file), "utf8"));
+  const rules = Object.entries(theme.semanticTokenColors).map(([selector, style]) => {
+    const [type, ...mods] = selector.split(".");
+    return { selector, type, mods, foreground: typeof style === "string" ? style : style.foreground };
+  });
+  return { variant, rules };
 });
 
-function resolveColor(type, mods) {
+function resolveColor(rules, type, mods) {
   let best;
   let bestScore = -1;
   for (const rule of rules) {
@@ -100,8 +103,8 @@ function resolveColor(type, mods) {
   return best;
 }
 
-const colorName = (hex) =>
-  Object.keys(variant.palette).find((k) => variant.palette[k].toUpperCase() === hex.toUpperCase()) ?? "?";
+const paletteKey = (palette, hex) =>
+  Object.keys(palette).find((k) => palette[k].toUpperCase() === hex.toUpperCase()) ?? "?";
 
 const { spans } = service.getEncodedSemanticClassifications(file, { start: 0, length: src.length }, "2020");
 const rows = [];
@@ -109,17 +112,28 @@ for (let i = 0; i < spans.length; i += 3) {
   const [start, length, code] = spans.slice(i, i + 3);
   const type = types[(code >> 8) - 1] ?? `unknown(${code >> 8})`;
   const mods = modifiers.filter((_, bit) => code & (1 << bit));
-  const rule = types.includes(type) ? resolveColor(type, mods) : undefined;
-  rows.push([
-    `line ${src.slice(0, start).split("\n").length}`,
-    src.substr(start, length),
-    [type, ...mods].join("."),
+  const resolved = types.includes(type)
+    ? themes.map(({ variant, rules }) => {
+        const rule = resolveColor(rules, type, mods);
+        return rule && { selector: rule.selector, key: paletteKey(variant.palette, rule.foreground), hex: rule.foreground };
+      })
+    : [];
+  const cells = [`line ${src.slice(0, start).split("\n").length}`, src.substr(start, length), [type, ...mods].join(".")];
+  if (resolved.length && resolved.every(Boolean)) {
+    const keys = [...new Set(resolved.map((r) => r.key))];
+    const selectors = [...new Set(resolved.map((r) => r.selector))];
+    cells.push(selectors.join(" | "), keys.join(" | "), ...resolved.map((r) => r.hex));
+    if (keys.length > 1) cells.push("<- palette key differs");
+  } else {
     // Without a semanticTokenColors rule, VS Code colors the token from tokenColors via its
     // default semantic-token-to-scope map, which this script does not resolve.
-    ...(rule ? [rule.selector, colorName(rule.foreground), rule.foreground] : ["(no semantic rule: scope fallback)"]),
-  ]);
+    cells.push("(no semantic rule: scope fallback)");
+  }
+  rows.push(cells);
 }
 
-console.log(`TypeScript ${ts.version} (${tsPath}), tsconfig: ${configPath ?? "none"}, theme: themes/${variant.file}`);
-const widths = rows.reduce((w, row) => row.map((cell, i) => Math.max(w[i] ?? 0, cell.length)), []);
-for (const row of rows) console.log(row.map((cell, i) => cell.padEnd(widths[i])).join("  ").trimEnd());
+console.log(`TypeScript ${ts.version} (${tsPath}), tsconfig: ${configPath ?? "none"}`);
+console.log(`Columns: line, text, token, selector, palette key, then the hex in ${variants.map((v) => `${v.name} (themes/${v.file})`).join(", ")}`);
+const header = ["", "", "", "selector", "palette key", ...variants.map((v) => v.name)];
+const widths = [header, ...rows].reduce((w, row) => row.map((cell, i) => Math.max(w[i] ?? 0, cell.length)), []);
+for (const row of [header, ...rows]) console.log(row.map((cell, i) => cell.padEnd(widths[i] ?? 0)).join("  ").trimEnd());

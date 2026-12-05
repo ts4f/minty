@@ -6,14 +6,14 @@ Spec rules: "README" (intro, palette, contrast line, install, develop), "`packag
 
 **Blocked by:** 03 (Add Minty Light), 05 (Generate README swatches for each Variant).
 
-**Status:** ready-for-agent
+**Status:** implemented
 
-- [ ] The intro reads: "A calm, minimal theme for VS Code built around eucalyptus green, in two variants: **Minty** (dark) and **Minty Light**." The background sentence names charcoal `#1E1E1E` and warm paper `#F4F1E8`.
-- [ ] The palette is one table, `Role | Minty | Minty Light`. Each cell is a swatch image followed by the hex (for example `![](images/swatches/minty-eucalyptus.svg) #82CBAD`), with no color names. Every row has swatches, background and shell included.
-- [ ] The contrast line reads: "Comments sit lower on purpose (about 4:1 in Minty, 3.6:1 in Minty Light)."
-- [ ] Install reads: "Then pick **Minty** or **Minty Light** with `Preferences: Color Theme`". The `.vsix` command stays one line.
-- [ ] Develop says `npm run build` writes one theme JSON per Variant, plus the swatches. The "To add a variant" line stays.
-- [ ] `package.json` `description` is "A calm, minimal theme for VS Code built around eucalyptus green, in two variants: Minty (dark) and Minty Light."; `keywords` gains `"light"`; `galleryBanner` stays dark (`#1E1E1E`).
-- [ ] The screenshots are left as they are; 07 replaces them.
-- [ ] Every swatch the table links to exists.
-- [ ] `npm run build` and `npm run check` pass.
+- [x] The intro reads: "A calm, minimal theme for VS Code built around eucalyptus green, in two variants: **Minty** (dark) and **Minty Light**." The background sentence names charcoal `#1E1E1E` and warm paper `#F4F1E8`.
+- [x] The palette is one table, `Role | Minty | Minty Light`. Each cell is a swatch image followed by the hex (for example `![](images/swatches/minty-eucalyptus.svg) #82CBAD`), with no color names. Every row has swatches, background and shell included.
+- [x] The contrast line reads: "Comments sit lower on purpose (about 4:1 in Minty, 3.6:1 in Minty Light)."
+- [x] Install reads: "Then pick **Minty** or **Minty Light** with `Preferences: Color Theme`". The `.vsix` command stays one line.
+- [x] Develop says `npm run build` writes one theme JSON per Variant, plus the swatches. The "To add a variant" line stays.
+- [x] `package.json` `description` is "A calm, minimal theme for VS Code built around eucalyptus green, in two variants: Minty (dark) and Minty Light."; `keywords` gains `"light"`; `galleryBanner` stays dark (`#1E1E1E`).
+- [x] The screenshots are left as they are; 07 replaces them.
+- [x] Every swatch the table links to exists.
+- [x] `npm run build` and `npm run check` pass.

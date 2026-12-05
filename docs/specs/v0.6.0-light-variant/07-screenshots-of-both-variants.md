@@ -6,11 +6,13 @@ Spec rules: "README" (screenshots).
 
 **Blocked by:** 03 (Add Minty Light), 06 (README and Marketplace text name both Variants).
 
-**Status:** ready-for-agent
+**Status:** implemented
 
 ## User: capture checklist
 
 Take both shots in one sitting, changing only the color theme between them.
+
+At the user's request, the two shots were generated from the theme files (`themes/*.json`) instead of captured, so this checklist was not used.
 
 - [ ] Install the built extension (or run the Extension Development Host) so both **Minty** and **Minty Light** are in the theme picker.
 - [ ] Turn on modern UI (`workbench.experimental.modernUI`).
@@ -24,8 +26,8 @@ Take both shots in one sitting, changing only the color theme between them.
 
 ## Agent: swap the files
 
-- [ ] Add `images/minty.png` and `images/minty-light.png` from the user's captures.
-- [ ] Delete `images/ts.png` and `images/py.png`.
-- [ ] In the README, the two new images replace the old ones; there is no Python shot.
-- [ ] No README image link points to a missing file.
-- [ ] `npm run build` and `npm run check` pass.
+- [x] Add `images/minty.png` and `images/minty-light.png` from the user's captures (generated instead; see above).
+- [x] Delete `images/ts.png` and `images/py.png`.
+- [x] In the README, the two new images replace the old ones; there is no Python shot.
+- [x] No README image link points to a missing file.
+- [x] `npm run build` and `npm run check` pass.
